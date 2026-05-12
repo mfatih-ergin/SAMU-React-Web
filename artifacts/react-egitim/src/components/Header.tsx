@@ -34,6 +34,34 @@ export function Header() {
 
   const isActive = (path: string) => location === path;
 
+  const navLink = (href: string, label: string, testId: string) => (
+    <Link
+      href={href}
+      className={`px-3 py-2 rounded-lg transition-colors ${
+        isActive(href)
+          ? "bg-primary/10 text-primary font-semibold"
+          : "text-muted-foreground hover:text-foreground hover:bg-muted"
+      }`}
+      data-testid={testId}
+    >
+      {label}
+    </Link>
+  );
+
+  const mobileNavLink = (href: string, label: string) => (
+    <Link
+      href={href}
+      onClick={() => setMenuOpen(false)}
+      className={`block px-3 py-2 rounded-lg text-sm transition-colors ${
+        isActive(href)
+          ? "bg-primary/10 text-primary font-semibold"
+          : "text-muted-foreground hover:text-foreground hover:bg-muted"
+      }`}
+    >
+      {label}
+    </Link>
+  );
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="max-w-6xl mx-auto flex h-16 items-center justify-between px-4">
@@ -52,51 +80,10 @@ export function Header() {
           >
             Giriş
           </button>
-
-          <Link
-            href="/konular"
-            className={`px-3 py-2 rounded-lg transition-colors ${
-              isActive("/konular")
-                ? "bg-primary/10 text-primary font-semibold"
-                : "text-muted-foreground hover:text-foreground hover:bg-muted"
-            }`}
-            data-testid="nav-konular"
-          >
-            Konular
-          </Link>
-
-          <Link
-            href="/ornekler"
-            className={`px-3 py-2 rounded-lg transition-colors ${
-              isActive("/ornekler")
-                ? "bg-primary/10 text-primary font-semibold"
-                : "text-muted-foreground hover:text-foreground hover:bg-muted"
-            }`}
-            data-testid="nav-ornekler"
-          >
-            Örnekler
-          </Link>
-
-          <Link
-            href="/quiz"
-            className={`px-3 py-2 rounded-lg transition-colors ${
-              isActive("/quiz")
-                ? "bg-primary/10 text-primary font-semibold"
-                : "text-muted-foreground hover:text-foreground hover:bg-muted"
-            }`}
-            data-testid="nav-quiz"
-          >
-            Quiz
-          </Link>
-
-          <button
-            onClick={() => scrollToSection("demo")}
-            className="px-3 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-            data-testid="nav-demo"
-          >
-            Demo
-          </button>
-
+          {navLink("/konular", "Konular", "nav-konular")}
+          {navLink("/ornekler", "Örnekler", "nav-ornekler")}
+          {navLink("/quiz", "Quiz", "nav-quiz")}
+          {navLink("/oyun", "Oyun", "nav-oyun")}
           <button
             onClick={() => scrollToSection("faq")}
             className="px-3 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
@@ -118,7 +105,6 @@ export function Header() {
             <span className="sr-only">Tema Değiştir</span>
           </Button>
 
-          {/* Mobile menu toggle */}
           <Button
             variant="ghost"
             size="icon"
@@ -140,45 +126,10 @@ export function Header() {
           >
             Giriş
           </button>
-          <Link
-            href="/konular"
-            onClick={() => setMenuOpen(false)}
-            className={`block px-3 py-2 rounded-lg text-sm transition-colors ${
-              isActive("/konular")
-                ? "bg-primary/10 text-primary font-semibold"
-                : "text-muted-foreground hover:text-foreground hover:bg-muted"
-            }`}
-          >
-            Konular
-          </Link>
-          <Link
-            href="/ornekler"
-            onClick={() => setMenuOpen(false)}
-            className={`block px-3 py-2 rounded-lg text-sm transition-colors ${
-              isActive("/ornekler")
-                ? "bg-primary/10 text-primary font-semibold"
-                : "text-muted-foreground hover:text-foreground hover:bg-muted"
-            }`}
-          >
-            Örnekler
-          </Link>
-          <Link
-            href="/quiz"
-            onClick={() => setMenuOpen(false)}
-            className={`block px-3 py-2 rounded-lg text-sm transition-colors ${
-              isActive("/quiz")
-                ? "bg-primary/10 text-primary font-semibold"
-                : "text-muted-foreground hover:text-foreground hover:bg-muted"
-            }`}
-          >
-            Quiz
-          </Link>
-          <button
-            onClick={() => scrollToSection("demo")}
-            className="w-full text-left px-3 py-2 rounded-lg text-sm text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-          >
-            Demo
-          </button>
+          {mobileNavLink("/konular", "Konular")}
+          {mobileNavLink("/ornekler", "Örnekler")}
+          {mobileNavLink("/quiz", "Quiz")}
+          {mobileNavLink("/oyun", "Oyun")}
           <button
             onClick={() => scrollToSection("faq")}
             className="w-full text-left px-3 py-2 rounded-lg text-sm text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"

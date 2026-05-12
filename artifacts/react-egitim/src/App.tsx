@@ -7,6 +7,7 @@ import Home from "@/pages/Home";
 import KonularPage from "@/pages/KonularPage";
 import OrneklerPage from "@/pages/OrneklerPage";
 import QuizPage from "@/pages/QuizPage";
+import GamePage from "@/pages/GamePage";
 
 const queryClient = new QueryClient();
 
@@ -17,6 +18,7 @@ function Router() {
       <Route path="/konular" component={KonularPage} />
       <Route path="/ornekler" component={OrneklerPage} />
       <Route path="/quiz" component={QuizPage} />
+      <Route path="/oyun" component={GamePage} />
       <Route component={NotFound} />
     </Switch>
   );

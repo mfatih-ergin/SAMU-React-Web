@@ -77,6 +77,18 @@ export function Header() {
             Örnekler
           </Link>
 
+          <Link
+            href="/quiz"
+            className={`px-3 py-2 rounded-lg transition-colors ${
+              isActive("/quiz")
+                ? "bg-primary/10 text-primary font-semibold"
+                : "text-muted-foreground hover:text-foreground hover:bg-muted"
+            }`}
+            data-testid="nav-quiz"
+          >
+            Quiz
+          </Link>
+
           <button
             onClick={() => scrollToSection("demo")}
             className="px-3 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
@@ -149,6 +161,17 @@ export function Header() {
             }`}
           >
             Örnekler
+          </Link>
+          <Link
+            href="/quiz"
+            onClick={() => setMenuOpen(false)}
+            className={`block px-3 py-2 rounded-lg text-sm transition-colors ${
+              isActive("/quiz")
+                ? "bg-primary/10 text-primary font-semibold"
+                : "text-muted-foreground hover:text-foreground hover:bg-muted"
+            }`}
+          >
+            Quiz
           </Link>
           <button
             onClick={() => scrollToSection("demo")}

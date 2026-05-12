@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 export function Header() {
   const [isDark, setIsDark] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [location] = useLocation();
+  const [location, setLocation] = useLocation();
 
   useEffect(() => {
     const isDarkMode = document.documentElement.classList.contains("dark");
@@ -20,6 +20,15 @@ export function Header() {
       document.documentElement.classList.add("dark");
     } else {
       document.documentElement.classList.remove("dark");
+    }
+  };
+
+  const handleAnaSayfa = () => {
+    setMenuOpen(false);
+    if (location === "/") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      setLocation("/");
     }
   };
 
@@ -74,11 +83,15 @@ export function Header() {
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-1 text-sm font-medium">
           <button
-            onClick={() => scrollToSection("hero")}
-            className="px-3 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-            data-testid="nav-giris"
+            onClick={handleAnaSayfa}
+            className={`px-3 py-2 rounded-lg transition-colors ${
+              isActive("/")
+                ? "bg-primary/10 text-primary font-semibold"
+                : "text-muted-foreground hover:text-foreground hover:bg-muted"
+            }`}
+            data-testid="nav-anasayfa"
           >
-            Giriş
+            Ana Sayfa
           </button>
           {navLink("/konular", "Konular", "nav-konular")}
           {navLink("/ornekler", "Örnekler", "nav-ornekler")}
@@ -121,10 +134,14 @@ export function Header() {
       {menuOpen && (
         <div className="md:hidden border-t bg-background px-4 py-3 space-y-1">
           <button
-            onClick={() => scrollToSection("hero")}
-            className="w-full text-left px-3 py-2 rounded-lg text-sm text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+            onClick={handleAnaSayfa}
+            className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${
+              isActive("/")
+                ? "bg-primary/10 text-primary font-semibold"
+                : "text-muted-foreground hover:text-foreground hover:bg-muted"
+            }`}
           >
-            Giriş
+            Ana Sayfa
           </button>
           {mobileNavLink("/konular", "Konular")}
           {mobileNavLink("/ornekler", "Örnekler")}

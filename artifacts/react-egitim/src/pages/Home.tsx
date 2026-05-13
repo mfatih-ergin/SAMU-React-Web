@@ -6,6 +6,7 @@ import { CodeExamples } from "@/components/CodeExamples";
 import { LearningPath } from "@/components/LearningPath";
 import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
+import { ImageSection } from "@/components/ImageSection";
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <ImageSection />
         <TopicsSection />
         <TodoDemo />
         <CodeExamples />

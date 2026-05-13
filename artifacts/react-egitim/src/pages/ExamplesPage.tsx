@@ -884,7 +884,7 @@ function ExampleCard({ example, index }: { example: Example; index: number }) {
   );
 }
 
-export default function OrneklerPage() {
+export default function ExamplesPage() {
   const [selectedId, setSelectedId] = useState<number>(1);
   const selectedCat = categories.find(c => c.id === selectedId)!;
 
@@ -911,11 +911,10 @@ export default function OrneklerPage() {
               key={cat.id}
               data-testid={`button-category-${cat.id}`}
               onClick={() => setSelectedId(cat.id)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium border transition-all ${
-                selectedId === cat.id
-                  ? "border-primary bg-primary text-white shadow-md"
-                  : "border-border text-muted-foreground hover:border-primary/40 hover:text-foreground"
-              }`}
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium border transition-all ${selectedId === cat.id
+                ? "border-primary bg-primary text-white shadow-md"
+                : "border-border text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                }`}
             >
               <span className={`${cat.color} text-white rounded p-0.5`}>{cat.icon}</span>
               <span className="hidden sm:inline">{cat.title}</span>
@@ -930,9 +929,6 @@ export default function OrneklerPage() {
             {selectedCat.icon}
           </div>
           <div>
-            <Badge className={`${selectedCat.color} text-white border-0 text-xs mb-1`}>
-              Konu {selectedCat.id}
-            </Badge>
             <h2 className="text-2xl font-black">{selectedCat.title}</h2>
             <p className="text-muted-foreground text-sm">{selectedCat.subtitle}</p>
           </div>

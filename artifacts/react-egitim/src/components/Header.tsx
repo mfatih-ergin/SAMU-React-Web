@@ -23,7 +23,7 @@ export function Header() {
     }
   };
 
-  const handleAnaSayfa = () => {
+  const handleHomePage = () => {
     setMenuOpen(false);
     if (location === "/") {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -81,7 +81,7 @@ export function Header() {
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-1 text-sm font-medium">
           <button
-            onClick={handleAnaSayfa}
+            onClick={handleHomePage}
             className={`px-3 py-2 rounded-lg transition-colors ${isActive("/")
               ? "bg-primary/10 text-primary font-semibold"
               : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -124,7 +124,7 @@ export function Header() {
       {menuOpen && (
         <div className="md:hidden border-t bg-background px-4 py-3 space-y-1">
           <button
-            onClick={handleAnaSayfa}
+            onClick={handleHomePage}
             className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${isActive("/")
               ? "bg-primary/10 text-primary font-semibold"
               : "text-muted-foreground hover:text-foreground hover:bg-muted"

@@ -3,9 +3,9 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
-import Home from "@/pages/Home";
-import KonularPage from "@/pages/KonularPage";
-import OrneklerPage from "@/pages/OrneklerPage";
+import HomePage from "@/pages/HomePage";
+import TopicsPage from "@/pages/TopicsPage";
+import ExamplesPage from "@/pages/ExamplesPage";
 import QuizPage from "@/pages/QuizPage";
 import GamePage from "@/pages/GamePage";
 
@@ -14,9 +14,9 @@ const queryClient = new QueryClient();
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/konular" component={KonularPage} />
-      <Route path="/ornekler" component={OrneklerPage} />
+      <Route path="/" component={HomePage} />
+      <Route path="/konular" component={TopicsPage} />
+      <Route path="/ornekler" component={ExamplesPage} />
       <Route path="/quiz" component={QuizPage} />
       <Route path="/oyun" component={GamePage} />
       <Route component={NotFound} />

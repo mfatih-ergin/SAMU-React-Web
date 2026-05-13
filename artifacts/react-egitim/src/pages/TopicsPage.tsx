@@ -643,11 +643,10 @@ function TopicCard({ topic, isSelected, onClick }: {
     <button
       data-testid={`topic-card-${topic.id}`}
       onClick={onClick}
-      className={`w-full text-left p-4 rounded-xl border transition-all duration-200 ${
-        isSelected
-          ? "border-primary bg-primary/5 shadow-md"
-          : "border-border hover:border-primary/40 hover:bg-muted/50"
-      }`}
+      className={`w-full text-left p-4 rounded-xl border transition-all duration-200 ${isSelected
+        ? "border-primary bg-primary/5 shadow-md"
+        : "border-border hover:border-primary/40 hover:bg-muted/50"
+        }`}
     >
       <div className="flex items-center gap-3">
         <div className={`${topic.color} text-white rounded-lg p-2 flex-shrink-0`}>
@@ -668,7 +667,7 @@ function TopicCard({ topic, isSelected, onClick }: {
   );
 }
 
-export default function KonularPage() {
+export default function TopicsPage() {
   const [selectedId, setSelectedId] = useState<number>(1);
   const selectedTopic = topics.find(t => t.id === selectedId)!;
 
@@ -711,12 +710,8 @@ export default function KonularPage() {
                   <div className={`${selectedTopic.color} text-white rounded-xl p-3`}>
                     {selectedTopic.icon}
                   </div>
+
                   <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <Badge className={`${selectedTopic.color} text-white border-0 text-xs`}>
-                        Konu {selectedTopic.id}
-                      </Badge>
-                    </div>
                     <h2 className="text-2xl font-black">{selectedTopic.title}</h2>
                     <p className="text-muted-foreground">{selectedTopic.subtitle}</p>
                   </div>

@@ -11,7 +11,7 @@ export function LearningPath() {
   ];
 
   return (
-    <section className="py-16 md:py-24 px-4 bg-muted/30 border-y">
+    <section id="learning-path" className="py-16 md:py-24 px-4 bg-muted/30 border-y">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-3xl font-bold tracking-tight mb-4 text-foreground">Öğrenme Yolu</h2>
@@ -21,7 +21,7 @@ export function LearningPath() {
         <div className="relative">
           {/* Mobile vertical line */}
           <div className="absolute left-[27px] top-4 bottom-4 w-0.5 bg-border md:hidden" />
-          
+
           {/* Desktop horizontal line */}
           <div className="absolute top-[27px] left-8 right-8 h-0.5 bg-border hidden md:block" />
 
@@ -31,7 +31,7 @@ export function LearningPath() {
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-background border-2 border-primary shadow-sm">
                   <span className="text-xl font-bold text-primary">{step.id}</span>
                 </div>
-                
+
                 <div className="pt-2 md:pt-0 md:text-center flex-1">
                   <h3 className="font-semibold text-lg mb-1">{step.title}</h3>
                   <p className="text-sm text-muted-foreground">{step.desc}</p>

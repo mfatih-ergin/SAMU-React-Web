@@ -34,7 +34,7 @@ export function TodoDemo() {
   };
 
   const toggleTodo = (id: number) => {
-    setTodos(todos.map(todo => 
+    setTodos(todos.map(todo =>
       todo.id === id ? { ...todo, completed: !todo.completed } : todo
     ));
   };
@@ -44,12 +44,12 @@ export function TodoDemo() {
   };
 
   return (
-    <section id="demo" className="py-16 md:py-24 px-4 bg-primary/5">
+    <section id="demo" className="py-16 md:py-24 px-4 bg-white/20">
       <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-12 items-center">
         <div className="flex-1 space-y-6">
           <h2 className="text-3xl font-bold tracking-tight text-foreground">Canlı Demo: State Yönetimi</h2>
           <p className="text-muted-foreground text-lg leading-relaxed">
-            Yandaki uygulama, React'in en temel hook'u olan <code>useState</code>'i kullanarak interaktif bir görev listesi oluşturuyor. 
+            Yandaki uygulama, React'in en temel hook'u olan <code>useState</code>'i kullanarak interaktif bir görev listesi oluşturuyor.
           </p>
           <ul className="space-y-3 text-muted-foreground">
             <li className="flex items-center gap-2">
@@ -75,8 +75,8 @@ export function TodoDemo() {
             </CardHeader>
             <CardContent className="p-4 space-y-4">
               <form onSubmit={handleAddTodo} className="flex gap-2">
-                <Input 
-                  placeholder="Yeni görev ekle..." 
+                <Input
+                  placeholder="Yeni görev ekle..."
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   className="flex-1"
@@ -90,9 +90,9 @@ export function TodoDemo() {
               <div className="space-y-2 mt-4 min-h-[200px]">
                 <AnimatePresence>
                   {todos.length === 0 ? (
-                    <motion.div 
-                      initial={{ opacity: 0 }} 
-                      animate={{ opacity: 1 }} 
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
                       className="text-center py-8 text-muted-foreground flex flex-col items-center gap-2"
                     >
                       <CheckCircle2 className="h-8 w-8 text-muted-foreground/50" />
@@ -100,7 +100,7 @@ export function TodoDemo() {
                     </motion.div>
                   ) : (
                     todos.map(todo => (
-                      <motion.div 
+                      <motion.div
                         key={todo.id}
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -108,7 +108,7 @@ export function TodoDemo() {
                         className={`flex items-center justify-between p-3 rounded-md border ${todo.completed ? 'bg-muted/50 border-muted' : 'bg-card border-border'}`}
                         data-testid={`todo-item-${todo.id}`}
                       >
-                        <div 
+                        <div
                           className="flex items-center gap-3 flex-1 cursor-pointer"
                           onClick={() => toggleTodo(todo.id)}
                         >
@@ -121,9 +121,9 @@ export function TodoDemo() {
                             {todo.text}
                           </span>
                         </div>
-                        <Button 
-                          variant="ghost" 
-                          size="icon" 
+                        <Button
+                          variant="ghost"
+                          size="icon"
                           className="h-8 w-8 text-muted-foreground hover:text-destructive shrink-0"
                           onClick={() => deleteTodo(todo.id)}
                           data-testid={`button-delete-${todo.id}`}

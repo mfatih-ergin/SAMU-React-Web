@@ -4,7 +4,7 @@ import { ArrowRight, BookOpen } from "lucide-react";
 
 export function Hero() {
   const scrollToTopics = () => {
-    const element = document.getElementById("topics");
+    const element = document.getElementById("learning-path");
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
     }
@@ -39,11 +39,6 @@ export function Hero() {
           <Button size="lg" className="w-full sm:w-auto gap-2" onClick={scrollToTopics} data-testid="button-start-learning">
             Öğrenmeye Başla <ArrowRight className="h-4 w-4" />
           </Button>
-          {/* <Button size="lg" variant="outline" className="w-full sm:w-auto gap-2" asChild data-testid="button-docs">
-            <a href="https://react.dev" target="_blank" rel="noreferrer">
-              <BookOpen className="h-4 w-4" /> Dökümantasyon
-            </a>
-          </Button> */}
         </div>
       </motion.div>
     </section>

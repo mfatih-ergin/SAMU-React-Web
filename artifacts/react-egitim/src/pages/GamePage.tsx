@@ -324,7 +324,7 @@ function PlayScreen({
             <div>
               <div className="flex items-center gap-2 mb-2">
                 <Badge variant="outline" className="text-xs">
-                  #{currentIndex + 1}
+                  {currentIndex + 1}. Soru
                 </Badge>
                 <Badge className={`${topic.color} text-white border-0 text-xs`}>
                   {challenge.points} puan
@@ -369,11 +369,10 @@ function PlayScreen({
           {/* Sonuç */}
           {state.checked && (
             <div
-              className={`flex items-start gap-2 text-sm rounded-xl px-4 py-3 mb-4 border ${
-                state.correct
-                  ? "bg-green-500/10 border-green-500/30 text-green-700 dark:text-green-400"
-                  : "bg-red-500/10 border-red-500/30 text-red-700 dark:text-red-400"
-              }`}
+              className={`flex items-start gap-2 text-sm rounded-xl px-4 py-3 mb-4 border ${state.correct
+                ? "bg-green-500/10 border-green-500/30 text-green-700 dark:text-green-400"
+                : "bg-red-500/10 border-red-500/30 text-red-700 dark:text-red-400"
+                }`}
             >
               {state.correct ? (
                 <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
@@ -499,15 +498,14 @@ function PlayScreen({
                 key={i}
                 data-testid={`button-game-dot-${i}`}
                 onClick={() => { setCurrentIndex(i); setShowHint(false); }}
-                className={`w-7 h-7 rounded-lg text-xs font-bold transition-all ${
-                  isCurrent
-                    ? "bg-primary text-white scale-110 shadow"
-                    : isDone && isCorrect
+                className={`w-7 h-7 rounded-lg text-xs font-bold transition-all ${isCurrent
+                  ? "bg-primary text-white scale-110 shadow"
+                  : isDone && isCorrect
                     ? "bg-green-500 text-white"
                     : isDone && !isCorrect
-                    ? "bg-red-400 text-white"
-                    : "bg-muted text-muted-foreground hover:bg-muted-foreground/20"
-                }`}
+                      ? "bg-red-400 text-white"
+                      : "bg-muted text-muted-foreground hover:bg-muted-foreground/20"
+                  }`}
               >
                 {i + 1}
               </button>
@@ -561,8 +559,8 @@ function ResultScreen({
     pct >= 80
       ? { label: "Efsane", color: "text-yellow-500", stars: 3 }
       : pct >= 50
-      ? { label: "İyi İş", color: "text-blue-500", stars: 2 }
-      : { label: "Daha Fazla Pratik", color: "text-red-500", stars: 1 };
+        ? { label: "İyi İş", color: "text-blue-500", stars: 2 }
+        : { label: "Daha Fazla Pratik", color: "text-red-500", stars: 1 };
 
   return (
     <div className="max-w-lg mx-auto text-center">
@@ -572,11 +570,10 @@ function ResultScreen({
             {[1, 2, 3].map((s) => (
               <Star
                 key={s}
-                className={`h-10 w-10 transition-all ${
-                  s <= grade.stars
-                    ? "fill-yellow-400 text-yellow-400 scale-110"
-                    : "text-muted stroke-muted-foreground"
-                }`}
+                className={`h-10 w-10 transition-all ${s <= grade.stars
+                  ? "fill-yellow-400 text-yellow-400 scale-110"
+                  : "text-muted stroke-muted-foreground"
+                  }`}
               />
             ))}
           </div>
